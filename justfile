@@ -23,7 +23,7 @@ setup-dev:
     just divider "Installing packages, toolchains, and applications"
     just installation
     just divider "System Setting Configuration"
-    just change-hostname hostname="$hostname"
+    just change-hostname "$hostname"
     just install-alacritty-themes
     just divider "Agentic Workflow Setup"
     just setup-agent-workflows
