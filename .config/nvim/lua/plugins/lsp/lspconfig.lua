@@ -99,7 +99,7 @@ return {
         })
 
         enable("eslint")
-        enable("pyright")
+        enable("ty")
         enable("clangd")
 
         enable("rust_analyzer", {

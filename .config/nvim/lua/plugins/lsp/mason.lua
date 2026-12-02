@@ -30,7 +30,7 @@ return {
                 "eslint",
                 "vue_ls",
                 --other
-                "pyright",
+                "ty",
                 "lua_ls",
                 "clangd",
                 "rust_analyzer",
