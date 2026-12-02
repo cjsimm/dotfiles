@@ -40,6 +40,7 @@ tab_bar_right_separator = "  ·  "
 # Ctrl-h/j/k/l are deliberately handled through plugin actions below instead
 # of focus_pane_*. The actions forward the key to Neovim first, and only move
 # the Herdr pane when Neovim is at a split edge.
+status_indicators = "dots"
 [[keys.command]]
 key = "ctrl+h"
 type = "plugin_action"
