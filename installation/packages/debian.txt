@@ -6,6 +6,7 @@ cmake
 curl
 file
 gettext
+gh
 ghostty
 git
 jq
