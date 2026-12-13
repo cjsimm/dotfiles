@@ -36,3 +36,4 @@ vim.opt.background = "dark"  --choose dark theme over light by default
 vim.opt.scrolloff = 8        -- offset page moving up and down by 8 lines
 vim.opt.updatetime = 50
 vim.opt.signcolumn = "yes"   -- always show gutter for consistency
+vim.opt.diffopt:append("followwrap") -- preserve wrapping in diff windows
