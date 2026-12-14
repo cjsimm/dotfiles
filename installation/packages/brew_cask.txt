@@ -13,5 +13,6 @@ handy
 obsidian
 pgadmin4
 protonvpn
+screen-studio
 spotify
 stremio@beta
