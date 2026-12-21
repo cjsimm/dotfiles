@@ -26,7 +26,15 @@ return {
             buf_map(bufnr, "n", "<leader>D", "<cmd>Telescope diagnostics bufnr=0<CR>", "Buffer diagnostics")
             buf_map(bufnr, "n", "<leader>d", vim.diagnostic.open_float, "Line diagnostics")
 
-            vim.diagnostic.config({ jump = { float = true } })
+            vim.diagnostic.config({
+                jump = {
+                    on_jump = function(diagnostic, bufnr)
+                        if diagnostic then
+                            vim.diagnostic.open_float({ bufnr = bufnr, scope = "cursor", focus = false })
+                        end
+                    end,
+                },
+            })
 
             if vim.bo[bufnr].filetype ~= "python" then
                 vim.api.nvim_create_autocmd("BufWritePre", {
@@ -78,7 +86,32 @@ return {
             },
         })
 
+        local ts_ls_root = vim.lsp.config.ts_ls.root_dir
+        local function typescript_root(native)
+            return function(bufnr, on_dir)
+                ts_ls_root(bufnr, function(root)
+                    local tsc = root .. "/node_modules/.bin/tsc"
+                    local use_native = false
+                    if vim.bo[bufnr].filetype ~= "vue" and vim.fn.executable(tsc) == 1 then
+                        local result = vim.system({ tsc, "--version" }, { text = true }):wait()
+                        local version = vim.version.parse(result.stdout or "")
+                        use_native = result.code == 0 and version ~= nil and version.major >= 7
+                    end
+                    if use_native == native then
+                        on_dir(root)
+                    end
+                end)
+            end
+        end
+
+        enable("tsc", {
+            root_dir = typescript_root(true),
+            cmd = function(dispatchers, config)
+                return vim.lsp.rpc.start({ config.root_dir .. "/node_modules/.bin/tsc", "--lsp", "--stdio" }, dispatchers)
+            end,
+        })
         enable("ts_ls", {
+            root_dir = typescript_root(false),
             init_options = {
                 plugins = {
                     {
