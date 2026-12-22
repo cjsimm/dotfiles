@@ -11,6 +11,7 @@ github-copilot/
 !/.config/ghostty/
 !/.config/git/
 !/.config/herdr/
+!/.config/herdr-app/
 !/.config/mise/
 !/.config/ncspot/
 !/.config/neofetch/
@@ -24,3 +25,13 @@ github-copilot/
 .config/herdr/*
 !.config/herdr/config.toml
 !.config/herdr/KEYBINDINGS.md
+
+# Herdr App: track the personal layout picker, not generated files.
+/.config/herdr-app/*
+!/.config/herdr-app/mods/
+/.config/herdr-app/mods/*
+!/.config/herdr-app/mods/layout-picker/
+/.config/herdr-app/mods/layout-picker/*
+!/.config/herdr-app/mods/layout-picker/main.js
+!/.config/herdr-app/mods/layout-picker/main.test.js
+!/.config/herdr-app/mods/layout-picker/mod.json

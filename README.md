@@ -120,6 +120,8 @@ just obsidian-backup
 
 ### Herdr App and terminal fallback
 
+The personal `mods/layout-picker/` popup excludes `main` and `terminals`; new layouts appear automatically. Type to filter, use arrows and Enter or click to switch. Open it with `herdr-app do mod.open --name layout-picker`. The standard menus and command palette still list all layouts. Check with `node --test .config/herdr-app/mods/layout-picker/main.test.js` and `herdr-app check .config/herdr-app/mods/layout-picker`.
+
 Use `herdr-app` (macOS cask) as the primary interface. Open the desktop app to set up and manage `herdr-core`; core is not managed by mise. Headless machine setup is deferred.
 
 For a Ghostty-based fallback, run the original `herdr` TUI (managed by mise). Its configuration, navigation plugin and Neovim integrations remain in place. The TUI uses a separate runtime from Herdr App, so their running sessions are not shared. The official iOS app connects to core over SSH. Neovim-aware pane navigation for the desktop app is planned separately and has not been implemented.
