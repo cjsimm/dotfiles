@@ -48,3 +48,8 @@ github-copilot/
 !/.config/herdr-app/mods/layout-picker/main.js
 !/.config/herdr-app/mods/layout-picker/main.test.js
 !/.config/herdr-app/mods/layout-picker/mod.json
+!/.config/herdr-app/mods/tui-status/
+/.config/herdr-app/mods/tui-status/*
+!/.config/herdr-app/mods/tui-status/main.js
+!/.config/herdr-app/mods/tui-status/main.test.js
+!/.config/herdr-app/mods/tui-status/mod.json
