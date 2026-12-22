@@ -29,7 +29,7 @@ pyenv_prefix = ''
 [rust]
 style = 'orange'
 symbol = ''
-format = '[${symbol} ${version}]($style)'
+format = '[${symbol} ${version} ]($style)'
 
 [lua]
 style = 'blue'
@@ -39,10 +39,17 @@ format = '[${symbol} ${version} ]($style)'
 [nodejs]
 style = 'green'
 symbol = ''
-format = '[${symbol} ${version}]($style)'
+format = '[${symbol} ${version} ]($style)'
 
 [golang]
 style = 'cyan'
 symbol = '󰟓'
-format = '[${symbol} ${version}]($style)'
+format = '[${symbol} ${version} ]($style)'
+
+[aws]
+symbol = '☁️ '
+
+[gcloud]
+symbol = '☁️ '
+format = '(on [$symbol$account(@$domain)(\($region\))]($style) )'
 
