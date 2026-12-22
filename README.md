@@ -120,7 +120,9 @@ just obsidian-backup
 
 ### Herdr App and terminal fallback
 
-The personal `mods/layout-picker/` popup excludes `main` and `terminals`; new layouts appear automatically. Type to filter, use arrows and Enter or click to switch. Open it with `herdr-app do mod.open --name layout-picker`. The standard menus and command palette still list all layouts. Check with `node --test .config/herdr-app/mods/layout-picker/main.test.js` and `herdr-app check .config/herdr-app/mods/layout-picker`.
+Cmd-K opens workspace/tab search. The migrated keys retain native Cmd shortcuts and add Alt-Shift-H/L for tabs plus Ctrl-Space followed by: `?` help, `s` settings, `Shift-N/W/D` create/rename/close space, `c` new tab, `,` rename tab, `n/p` next/previous tab, `1..9` select tab, `Shift-X` close tab, `Shift-P` rename pane, `x` close pane, `v` or `|` split right, `-` or `_` split down, `h/j/k/l` move panes, `w` picker, `z` zoom, `b` sidebar. Close commands end the affected terminals; space close keeps the app's confirmation. Ctrl-Space twice sends a literal Ctrl-Space. TUI session navigation/detach/reload, worktree actions, resize/copy modes, scrollback editing, pane cycling/last-pane, notification targeting and picker-local keys have no migrated equivalent. The bottom tabs/status use shipped app mods; the old custom zoom/hostname/battery/clock fields and dot-style preference are not reproduced exactly. Editing keys makes the file user-owned: future default shortcuts must be merged manually.
+
+Cmd-Shift-L opens the personal `mods/layout-picker/` popup: type to filter layouts, use arrows and Enter or click to switch. It excludes `main` and `terminals`; new layouts appear automatically. The standard menus and command palette still list all layouts. Check with `node --test .config/herdr-app/mods/layout-picker/main.test.js` and `herdr-app check .config/herdr-app/mods/layout-picker`.
 
 Use `herdr-app` (macOS cask) as the primary interface. Open the desktop app to set up and manage `herdr-core`; core is not managed by mise. Headless machine setup is deferred.
 
