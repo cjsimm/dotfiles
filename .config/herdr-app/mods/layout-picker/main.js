@@ -34,11 +34,12 @@ export default class LayoutPicker extends View {
 
   render() {
     const t = theme();
+    const square = shared("layout") === "tui-seashells";
     const names = this.rows();
     this.at = Math.max(0, Math.min(this.at, names.length - 1));
     const start = Math.max(0, this.at - 7);
     return v_flex().id("layout-picker").track_focus(this.handle)
-      .w_full().p(16).gap(10).rounded(8).border_1().border_color(t.border)
+      .w_full().p(16).gap(10).rounded(square ? 0 : 8).border_1().border_color(t.border)
       .bg(t.background).text_color(t.ansi7)
       .on_key_down((event, cx) => {
         if (event.key === "escape") this.close();
@@ -49,10 +50,10 @@ export default class LayoutPicker extends View {
         cx.notify();
       })
       .child(div().text_size(16).font_semibold().child("Switch layout"))
-      .child(Input.new(this.input).w_full().h(34).px(10).rounded(6)
+      .child(Input.new(this.input).w_full().h(34).px(10).rounded(square ? 0 : 6)
         .border_1().border_color(t.accent).bg(t.background).text_color(t.ansi7))
       .children(names.slice(start, start + 8).map((name, i) =>
-        div().id(`layout-${name}`).px(10).py(7).rounded(6)
+        div().id(`layout-${name}`).px(10).py(7).rounded(square ? 0 : 6)
           .text_color(t.ansi7)
           .cursor_pointer().when(start + i === this.at, el => el.bg(t.selection))
           .hover(el => el.bg(t.selection)).on_click(() => this.choose(name))

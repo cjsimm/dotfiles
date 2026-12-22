@@ -27,7 +27,10 @@
             "weight": 1
           },
           "content": {
-            "mod": "spaces"
+            "mod": "seashells",
+            "props": {
+              "part": "spaces"
+            }
           }
         },
         {
@@ -37,7 +40,10 @@
             "weight": 1
           },
           "content": {
-            "mod": "agents"
+            "mod": "seashells",
+            "props": {
+              "part": "agents"
+            }
           }
         }
       ]
@@ -63,7 +69,10 @@
               },
               "header": {
                 "content": {
-                  "mod": "pane"
+                  "mod": "seashells",
+                  "props": {
+                    "part": "pane"
+                  }
                 },
                 "height": 26
               },
@@ -78,7 +87,10 @@
             "px": 30
           },
           "content": {
-            "mod": "tabs"
+            "mod": "seashells",
+            "props": {
+              "part": "tabs"
+            }
           }
         },
         {
@@ -104,5 +116,29 @@
       }
     }
   ],
-  "theme": "seashells"
+  "theme": "seashells",
+  "ui_font": "FiraCode Nerd Font Mono",
+  "terminal_menu": "seashells",
+  "toast": "seashells",
+  "colors": {
+    "chrome": "#101f29",
+    "canvas": "#09141b",
+    "surface": "#132630",
+    "popover": "#132630",
+    "raised": "#1a3442",
+    "hover": "#203e4e",
+    "selected": "#244b5c",
+    "border": "#304754",
+    "input": "#628d98",
+    "foreground": "#deb88d",
+    "muted": "#b49b80",
+    "dim": "#927f6c",
+    "accent": "#68d4f1",
+    "accent_foreground": "#09141b",
+    "blocked": "#ed927f",
+    "working": "#68d4f1",
+    "done": "#f6c177",
+    "idle": "#a18b74",
+    "unknown": "#927f6c"
+  }
 }

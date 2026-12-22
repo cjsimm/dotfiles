@@ -108,14 +108,18 @@ export default class WorkspaceStatus extends View {
     const pane = panes().find(p => p.pane === focused()?.pane);
     const tab = space?.tabs.find(tab => tab.active);
     const list = agents();
+    const working = list.filter(a => a.status === "working").length;
+    const ready = list.filter(a => a.status === "done").length;
     const needs = list.filter(a => a.status === "blocked").length;
     const label = (icon, text) => h_flex().gap(6).items_center().child(svg(`mods/workspace-chrome/${icon}.svg`).size(13)).child(text);
     return h_flex().size_full().px(14).gap(16).items_center().bg(t.chrome).border_t(1).border_color(t.border).text_size(11.8).text_color(t.muted)
       .when(Boolean(tab?.zoomed), el => el.child(div().text_color(t.accent).child("ZOOM")))
       .child(label(space?.machine ? "server" : "monitor", space?.machine ?? this.hostname))
       .when(Boolean(pane?.branch), el => el.child(label("branch", pane.branch)))
-      .child(h_flex().gap(6).items_center().child(div().size(6).rounded(3).bg(t.dim)).child(`${list.length} ${list.length === 1 ? "agent" : "agents"}`)
+      .child(h_flex().gap(6).items_center().child(div().size(6).rounded(0).bg(t.dim)).child(`${list.length} ${list.length === 1 ? "agent" : "agents"}`)
         .when(needs > 0, el => el.child(div().text_color(t.blocked).child(`· ${needs} ${needs === 1 ? "needs" : "need"} you`))))
+      .when(working > 0, el => el.child(div().text_color(t.working).child(`> ${working} running`)))
+      .when(ready > 0, el => el.child(div().text_color(t.done).child(`+ ${ready} ready`)))
       .child(div().flex_1())
       .child(div().id("palette").text_color(t.dim).on_click(() => run("app.palette")).child(this.hint(t)))
       .child(div().text_color(t.ansi7).child([this.battery && `BAT ${this.battery}`, `UI ${Math.round(settings().zoom * 100)}%`, this.clock].filter(Boolean).join("  ·  ")));
