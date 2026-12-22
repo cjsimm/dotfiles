@@ -1,5 +1,18 @@
 {
   "id": "root",
+  "options": {
+    "throbber": {
+      "kind": "choice",
+      "label": "Throbber",
+      "description": "Working indicator in pane headers and tabs.",
+      "default": "corners",
+      "choices": [
+        { "value": "ascii", "label": "ASCII wheel" },
+        { "value": "corners", "label": "Orbiting corners" },
+        { "value": "dots", "label": "Square dots" }
+      ]
+    }
+  },
   "type": "row",
   "background": "chrome",
   "divider": {

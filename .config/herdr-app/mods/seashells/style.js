@@ -1,3 +1,11 @@
+export function workingFrames(style) {
+  switch (style) {
+    case "ascii": return ["|", "/", "-", "\\"];
+    case "corners": return ["┌", "┐", "┘", "└"];
+    default: return ["⣾", "⣽", "⣻", "⢿", "⡿", "⣟", "⣯", "⣷"];
+  }
+}
+
 // Presentation only: status urgency and helper normalization stay in the shipped components.
 export function statusStyle(t, status) {
   const labels = { blocked: ["!", "ATTENTION"], working: [">", "RUNNING"], done: ["+", "READY"], idle: ["-", "IDLE"] };

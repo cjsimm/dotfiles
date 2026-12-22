@@ -1,6 +1,12 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { statusStyle, harnessGlyph } from './style.js';
+import { statusStyle, harnessGlyph, workingFrames } from './style.js';
+test('throbber choices stay distinct and missing or unknown choices retain square dots', () => {
+ assert.deepEqual(workingFrames('ascii'), ['|', '/', '-', '\\']);
+ assert.deepEqual(workingFrames('corners'), ['┌', '┐', '┘', '└']);
+ const dots = ['⣾', '⣽', '⣻', '⢿', '⡿', '⣟', '⣯', '⣷'];
+ for (const style of ['dots', undefined, 'unknown']) assert.deepEqual(workingFrames(style), dots);
+});
 test('unread completion stays distinct from idle across selected and hovered presentation', () => {
  const t = { blocked: '#ed927f', working: '#68d4f1', done: '#f6c177', idle: '#a18b74', dim: '#927f6c' };
  const styles = ['blocked', 'working', 'done', 'idle'].map(s => statusStyle(t, s));

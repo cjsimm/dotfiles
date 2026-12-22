@@ -1,7 +1,7 @@
-import { statusStyle, harnessGlyph, focusStyle } from "./style.js";
+import { statusStyle, harnessGlyph, focusStyle, workingFrames } from "./style.js";
 import { div, svg, image } from "gpui-kit";
 import { h_flex, ScrollHandle } from "gpui-base";
-import { spaces, panes, run, openOverlay, theme, window, shared, layout, settings } from "herdr";
+import { spaces, panes, run, openOverlay, theme, window, shared, layout, settings, layoutOptions } from "herdr";
 
 function find(node, id) {
   if (node?.id === id) return node;
@@ -120,7 +120,7 @@ export default class Tabs {
         .on_mouse_down("right", (_e, cx) => { cx.stop_propagation(); openOverlay({ mod: "seashells", kind: "popup", frame: "none", width: 200, props: { part: "menu", tab: "tab", target: { id: c.id, space: space.id } } }); })
         .when(Boolean(program?.icon), el => el.child(div().text_color(t.muted).tooltip(program.name).child(harnessGlyph(program))))
         .child(div().max_w(170).truncate().child(c.zoomed ? `${name} Z` : name))
-        .when(c.status === "working", el => el.child(svg("mods/workspace-chrome/spinner.svg").size(12).flex_none().text_color(t.working).spin(900)))
+        .when(c.status === "working", el => el.child(div().w(12).flex_none().text_size(12).text_color(t.working).frames(workingFrames(layoutOptions().throbber), 90)))
         .when(c.status === "blocked" || c.status === "done", el => el.child(div().text_color(t[c.status]).tooltip(statusStyle(t, c.status).label).child(statusStyle(t, c.status).mark)))
         .when(c.active, el => el.child(div().id(`close-${c.id}`).text_color(t.dim).on_mouse_down("left", stop).on_click((_e, cx) => { cx.stop_propagation(); run("tab.close", { id: c.id }); }).child(svg("mods/pane/close.svg").size(12))));
     };
