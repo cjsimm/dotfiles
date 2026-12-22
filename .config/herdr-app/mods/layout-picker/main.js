@@ -3,7 +3,8 @@ import { v_flex, InputState, Input } from "gpui-base";
 import { layouts, shared, theme, run, props, closeOverlay } from "herdr";
 
 export function visibleLayouts(names, query = "") {
-  return names.filter(name => name !== "main" && name !== "terminals")
+  return names.filter(name => !["main", "terminals", "main-navigation", "terminals-navigation"].includes(name))
+    .filter(name => !names.includes(`${name}-navigation`))
     .filter(name => name.toLowerCase().includes(query.trim().toLowerCase()));
 }
 

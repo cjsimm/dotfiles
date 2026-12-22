@@ -17,3 +17,10 @@ test("search ignores case and surrounding spaces, and cannot reveal excluded lay
   assert.deepEqual(visibleLayouts(names, "term"), []);
   assert.deepEqual(visibleLayouts([], ""), []);
 });
+
+test("navigation copies replace originals without revealing excluded layouts", () => {
+  const names = ["main", "terminals", "win98", "tui-seashells",
+    "main-navigation", "terminals-navigation", "win98-navigation"];
+  assert.deepEqual(visibleLayouts(names), ["tui-seashells", "win98-navigation"]);
+  assert.deepEqual(visibleLayouts(names, "win98"), ["win98-navigation"]);
+});

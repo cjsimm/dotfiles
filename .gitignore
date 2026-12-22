@@ -33,6 +33,9 @@ github-copilot/
 !/.config/herdr-app/layouts/
 /.config/herdr-app/layouts/*
 !/.config/herdr-app/layouts/tui-seashells.json
+!/.config/herdr-app/layouts/main-navigation.json
+!/.config/herdr-app/layouts/terminals-navigation.json
+!/.config/herdr-app/layouts/win98-navigation.json
 !/.config/herdr-app/themes/
 /.config/herdr-app/themes/*
 !/.config/herdr-app/themes/seashells.json
