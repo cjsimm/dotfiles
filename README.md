@@ -118,6 +118,12 @@ just python-test-directory
 just obsidian-backup
 ```
 
+### Herdr App and terminal fallback
+
+Use `herdr-app` (macOS cask) as the primary interface. Open the desktop app to set up and manage `herdr-core`; core is not managed by mise. Headless machine setup is deferred.
+
+For a Ghostty-based fallback, run the original `herdr` TUI (managed by mise). Its configuration, navigation plugin and Neovim integrations remain in place. The TUI uses a separate runtime from Herdr App, so their running sessions are not shared. The official iOS app connects to core over SSH. Neovim-aware pane navigation for the desktop app is planned separately and has not been implemented.
+
 ### SSH keys
 
 `just ssh-keygen` creates an Ed25519 key, appends a host entry to `~/.ssh/config`, copies the public key to the clipboard when `pbcopy` or `xclip` is available, and removes the public-key file afterward. It does not configure an SSH agent or platform keychain.

@@ -1,6 +1,7 @@
 nextjs-nodejs/
 .ssh/
 github-copilot/
+/.private-docs/
 # Only include configs explicitly listed here.
 /.config/*
 !/.config/.gitconfig

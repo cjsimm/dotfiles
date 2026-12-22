@@ -10,6 +10,7 @@ eloston-chromium
 firefox
 font-fira-code-nerd-font
 handy
+herdr-app
 obsidian
 pgadmin4
 protonvpn
