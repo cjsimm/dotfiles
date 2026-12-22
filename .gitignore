@@ -26,20 +26,25 @@ github-copilot/
 !.config/herdr/config.toml
 !.config/herdr/KEYBINDINGS.md
 
-# Herdr App: track the personal layout picker, not generated files.
+# Herdr App: portable preferences only; generated files and state stay local.
 /.config/herdr-app/*
 !/.config/herdr-app/keys.json
+!/.config/herdr-app/settings.json
+!/.config/herdr-app/layouts/
+/.config/herdr-app/layouts/*
+!/.config/herdr-app/layouts/tui-seashells.json
+!/.config/herdr-app/themes/
+/.config/herdr-app/themes/*
+!/.config/herdr-app/themes/seashells.json
 !/.config/herdr-app/mods/
 /.config/herdr-app/mods/*
-!/.config/herdr-app/mods/layout-picker/
-/.config/herdr-app/mods/layout-picker/*
-!/.config/herdr-app/mods/layout-picker/main.js
-!/.config/herdr-app/mods/layout-picker/main.test.js
-!/.config/herdr-app/mods/layout-picker/mod.json
-
-# Neovim-aware Herdr App navigation.
 !/.config/herdr-app/mods/nvim-navigation/
 /.config/herdr-app/mods/nvim-navigation/*
 !/.config/herdr-app/mods/nvim-navigation/main.js
 !/.config/herdr-app/mods/nvim-navigation/main.test.js
 !/.config/herdr-app/mods/nvim-navigation/mod.json
+!/.config/herdr-app/mods/layout-picker/
+/.config/herdr-app/mods/layout-picker/*
+!/.config/herdr-app/mods/layout-picker/main.js
+!/.config/herdr-app/mods/layout-picker/main.test.js
+!/.config/herdr-app/mods/layout-picker/mod.json
