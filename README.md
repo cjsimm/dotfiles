@@ -124,9 +124,15 @@ Cmd-K opens workspace/tab search. The migrated keys retain native Cmd shortcuts 
 
 Cmd-Shift-L opens the personal `mods/layout-picker/` popup: type to filter layouts, use arrows and Enter or click to switch. It excludes `main` and `terminals`; new layouts appear automatically. The standard menus and command palette still list all layouts. Check with `node --test .config/herdr-app/mods/layout-picker/main.test.js` and `herdr-app check .config/herdr-app/mods/layout-picker`.
 
+The personal `mods/nvim-navigation/` mod supplies direct Ctrl-H/J/K/L in `tui-seashells`: normal-mode Neovim windows move first, then adjacent app panes; other terminal programs move panes directly. This takes those keys from shell editing (including Ctrl-L clear-screen); prefix navigation is still available. Reopen existing Neovim instances after installing the updated dotfiles so the helper starts its private local RPC socket. It requires `nvim` on the target machine's PATH and the helper on that machine; other Neovim modes receive the original key. Original Herdr/tmux navigation stays unchanged. Remote routing is implemented but has not been validated on a remote machine; one active desktop viewer is supported. RPC errors do not move pane focus. To disable, remove the four `nvim-navigation.*` bindings from the layout section in `keys.json`.
+
+Checks: `node --test .config/herdr-app/mods/nvim-navigation/main.test.js`, `nvim --headless -u NONE -l tests/herdr_navigation.lua`, and `herdr-app check .config/herdr-app/mods/nvim-navigation`.
+
+For another personal layout, add a zero-width block with `{"id":"nvim-navigation","type":"block","size":{"px":0},"content":{"mod":"nvim-navigation"}}` to its children. Merge `"ctrl-h":"nvim-navigation.left"`, `"ctrl-j":"nvim-navigation.down"`, `"ctrl-k":"nvim-navigation.up"`, and `"ctrl-l":"nvim-navigation.right"` into that layout's `layout:<name>` section in `keys.json`. Keep the mod enabled wherever those bindings apply.
+
 Use `herdr-app` (macOS cask) as the primary interface. Open the desktop app to set up and manage `herdr-core`; core is not managed by mise. Headless machine setup is deferred.
 
-For a Ghostty-based fallback, run the original `herdr` TUI (managed by mise). Its configuration, navigation plugin and Neovim integrations remain in place. The TUI uses a separate runtime from Herdr App, so their running sessions are not shared. The official iOS app connects to core over SSH. Neovim-aware pane navigation for the desktop app is planned separately and has not been implemented.
+For a Ghostty-based fallback, run the original `herdr` TUI (managed by mise). Its configuration, navigation plugin and Neovim integrations remain in place. The TUI uses a separate runtime from Herdr App, so their running sessions are not shared. The official iOS app connects to core over SSH.
 
 ### SSH keys
 

@@ -36,3 +36,10 @@ github-copilot/
 !/.config/herdr-app/mods/layout-picker/main.js
 !/.config/herdr-app/mods/layout-picker/main.test.js
 !/.config/herdr-app/mods/layout-picker/mod.json
+
+# Neovim-aware Herdr App navigation.
+!/.config/herdr-app/mods/nvim-navigation/
+/.config/herdr-app/mods/nvim-navigation/*
+!/.config/herdr-app/mods/nvim-navigation/main.js
+!/.config/herdr-app/mods/nvim-navigation/main.test.js
+!/.config/herdr-app/mods/nvim-navigation/mod.json
