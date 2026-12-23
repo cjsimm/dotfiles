@@ -2,7 +2,29 @@ rex.bind("ctrl+space>ctrl+space", "pane.send_key", { key = "ctrl+space" })
 rex.bind("alt+shift+h", "client.tab.previous")
 rex.bind("alt+shift+l", "client.tab.next")
 rex.bind("ctrl+space>,", "client.tab.rename")
-rex.bind("ctrl+space>x", "pane.close")
+rex.action({
+    name = "close_pane_or_tab",
+    title = "Close Pane or Tab (Keep Session)",
+    run = function(ctx)
+        local view = assert(rex.session.view({ session_id = ctx.session_id }))
+        for _, window in ipairs(view.windows or {}) do
+            if window.window_id == view.active_window_id then
+                if window.focused_block_id ~= ctx.block_id then return end
+                local count = 0
+                for _, layer in ipairs(window.layers or {}) do
+                    count = count + #(layer.blocks or {})
+                end
+                if count > 1 then
+                    rex.client.queue("pane.close")
+                elseif count == 1 and #view.windows > 1 then
+                    rex.client.queue("client.tab.close")
+                end
+                return
+            end
+        end
+    end,
+})
+rex.bind("ctrl+space>x", "close_pane_or_tab")
 rex.bind("ctrl+space>v", "pane.split", { direction = "right" })
 rex.bind("ctrl+space>shift+\\", "pane.split", { direction = "right" })
 rex.bind("ctrl+space>-", "pane.split", { direction = "down" })
