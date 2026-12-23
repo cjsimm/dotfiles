@@ -97,9 +97,22 @@ function M.setup()
 	}
 
 	for _, mapping in ipairs(mappings) do
-		vim.keymap.set("n", mapping[1], function()
+		local function move()
 			navigate(mapping[2], mapping[3])
-		end, { desc = "Navigate " .. mapping[3] .. " (split or pane)", noremap = true, silent = true })
+		end
+		vim.keymap.set("n", mapping[1], move, { desc = "Navigate " .. mapping[3] .. " (split or pane)", silent = true })
+		vim.api.nvim_create_autocmd("FileType", {
+			group = "PaneNavigation",
+			pattern = "netrw",
+			callback = function(event)
+				-- Netrw installs its buffer mappings after FileType.
+				vim.schedule(function()
+					if vim.api.nvim_buf_is_valid(event.buf) then
+						vim.keymap.set("n", mapping[1], move, { buffer = event.buf, silent = true })
+					end
+				end)
+			end,
+		})
 	end
 end
 
