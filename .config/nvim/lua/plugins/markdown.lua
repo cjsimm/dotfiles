@@ -6,6 +6,10 @@ return {
         "nvim-tree/nvim-web-devicons",
     },
     opts = {
+        -- LSP sizes its previews before Markdown decorations can add extra rows.
+        ignore = function(buf)
+            return vim.bo[buf].buftype == "nofile"
+        end,
         completions = {
             lsp = { enabled = true },
         },

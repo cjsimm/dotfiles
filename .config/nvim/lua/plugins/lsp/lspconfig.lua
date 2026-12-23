@@ -2,12 +2,10 @@ return {
     "neovim/nvim-lspconfig",
     event = { "BufReadPre", "BufNewFile" },
     dependencies = {
-        "hrsh7th/cmp-nvim-lsp",
+        "saghen/blink.cmp",
     },
     config = function()
-        local cmp_nvim_lsp = require("cmp_nvim_lsp")
-
-        local capabilities = cmp_nvim_lsp.default_capabilities()
+        local capabilities = require("blink.cmp").get_lsp_capabilities()
 
         local function buf_map(bufnr, mode, lhs, rhs, desc)
             vim.keymap.set(mode, lhs, rhs, {
@@ -18,23 +16,45 @@ return {
             })
         end
 
+        vim.diagnostic.config({
+            severity_sort = true,
+            float = {
+                title = " Diagnostics ",
+                header = "",
+                source = "if_many",
+                max_width = 88,
+                max_height = 16,
+                suffix = "",
+                format = function(diagnostic)
+                    if diagnostic.code then
+                        return ("[%s] %s"):format(diagnostic.code, diagnostic.message)
+                    end
+                    return diagnostic.message
+                end,
+                prefix = function(diagnostic)
+                    local severity = vim.diagnostic.severity[diagnostic.severity]
+                    return " " .. severity .. "  "
+                end,
+            },
+            jump = {
+                on_jump = function(diagnostic, bufnr)
+                    if diagnostic then
+                        vim.diagnostic.open_float({ bufnr = bufnr, scope = "cursor", focus = false })
+                    end
+                end,
+            },
+        })
+
         local function on_attach(_, bufnr)
+            buf_map(bufnr, "n", "K", function()
+                vim.lsp.buf.hover({ title = " Documentation ", max_width = 88, max_height = 24 })
+            end, "Show documentation")
             buf_map(bufnr, "n", "gD", vim.lsp.buf.declaration, "Go to declaration")
             buf_map(bufnr, "n", "gd", Snacks.picker.lsp_definitions, "Show LSP definitions")
             buf_map(bufnr, { "n", "v" }, "<leader>ca", vim.lsp.buf.code_action, "Code actions")
             buf_map(bufnr, "n", "<leader>rn", vim.lsp.buf.rename, "Rename symbol")
             buf_map(bufnr, "n", "<leader>D", Snacks.picker.diagnostics_buffer, "Buffer diagnostics")
             buf_map(bufnr, "n", "<leader>d", vim.diagnostic.open_float, "Line diagnostics")
-
-            vim.diagnostic.config({
-                jump = {
-                    on_jump = function(diagnostic, bufnr)
-                        if diagnostic then
-                            vim.diagnostic.open_float({ bufnr = bufnr, scope = "cursor", focus = false })
-                        end
-                    end,
-                },
-            })
         end
 
         local function enable(name, config)
