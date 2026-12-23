@@ -19,7 +19,7 @@ export async function navigate(direction, source, api) {
   const machine = slash < 0 ? null : source.terminal.slice(0, slash);
   const terminal = source.terminal.slice(slash + 1);
   if (!/^t[0-9a-z]+$/.test(terminal) || !current()) return;
-  const expression = `luaeval("require('config.herdr_navigation').app_move('${direction}', ${pid})")`;
+  const expression = `luaeval("require('config.pane_navigation').app_move('${direction}', ${pid})")`;
   // HOME must be resolved on the editor's machine; argv never becomes shell code.
   const result = await api.exec("sh", ["-c",
     'exec nvim --server "$HOME/.cache/herdr-nvim-navigation/$1-$2.sock" --remote-expr "$3"',

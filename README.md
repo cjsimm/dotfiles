@@ -130,8 +130,6 @@ The personal `mods/nvim-navigation/` mod supplies direct Ctrl-H/J/K/L in `tui-se
 
 Status bar checks: `node --test .config/herdr-app/mods/tui-status/main.test.js` and `herdr-app check .config/herdr-app/mods/tui-status`.
 
-Checks: `node --test .config/herdr-app/mods/nvim-navigation/main.test.js`, `nvim --headless -u NONE -l tests/herdr_navigation.lua`, and `herdr-app check .config/herdr-app/mods/nvim-navigation`.
-
 For another personal layout, add a zero-width block with `{"id":"nvim-navigation","type":"block","size":{"px":0},"content":{"mod":"nvim-navigation"}}` to its children. Merge `"ctrl-h":"nvim-navigation.left"`, `"ctrl-j":"nvim-navigation.down"`, `"ctrl-k":"nvim-navigation.up"`, and `"ctrl-l":"nvim-navigation.right"` into that layout's `layout:<name>` section in `keys.json`. Keep the mod enabled wherever those bindings apply.
 
 Use `herdr-app` (macOS cask) as the primary interface. Open the desktop app to set up and manage `herdr-core`; core is not managed by mise. Headless machine setup is deferred.

@@ -16,6 +16,9 @@ github-copilot/
 !/.config/ncspot/
 !/.config/neofetch/
 !/.config/nvim/
+!/.config/rex/
+/.config/rex/*
+!/.config/rex/init.lua
 !/.config/starship.toml
 !/.config/tmux/
 

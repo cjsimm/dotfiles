@@ -2,11 +2,10 @@ return {
 	"christoomey/vim-tmux-navigator",
 	lazy = false,
 	init = function()
-		-- Herdr owns the shared Ctrl-h/j/k/l keys. Keep this plugin available as
-		-- the fallback when Neovim is launched inside an older tmux session.
+		-- pane_navigation owns Ctrl-h/j/k/l and calls the tmux commands at split edges.
 		vim.g.tmux_navigator_no_mappings = 1
 	end,
 	config = function()
-		require("config.herdr_navigation").setup()
+		require("config.pane_navigation").setup()
 	end,
 }

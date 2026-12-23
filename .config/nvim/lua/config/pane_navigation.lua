@@ -1,9 +1,4 @@
--- Keep Neovim splits and Herdr panes on the same Ctrl-h/j/k/l navigation
--- plane. Herdr forwards these chords to Neovim when it is foregrounded; at a
--- Neovim split edge this module hands focus back to the adjacent Herdr pane.
---
--- Outside Herdr, retain the existing vim-tmux-navigator behavior when tmux is
--- present, and otherwise use ordinary Neovim window navigation.
+-- Try Neovim splits first, then hand off to Herdr, tmux or Rex.
 local M = {}
 local directions = { left = "h", down = "j", up = "k", right = "l" }
 
@@ -83,13 +78,15 @@ local function navigate(wincmd, direction)
 		focus_herdr(direction)
 	elseif vim.env.TMUX and vim.env.TMUX ~= "" then
 		pcall(vim.cmd, "TmuxNavigate" .. tmux_directions[direction])
+	elseif vim.env.REX_BLOCK and vim.env.REX_BLOCK ~= "" then
+		vim.system({ "rex", "--autostart=false", "focus", direction, "--wrap" })
 	end
 end
 
 function M.setup()
 	listen()
 	vim.api.nvim_create_autocmd("UIEnter", {
-		group = vim.api.nvim_create_augroup("HerdrNavigation", { clear = true }),
+		group = vim.api.nvim_create_augroup("PaneNavigation", { clear = true }),
 		callback = listen,
 	})
 	local mappings = {
@@ -102,7 +99,7 @@ function M.setup()
 	for _, mapping in ipairs(mappings) do
 		vim.keymap.set("n", mapping[1], function()
 			navigate(mapping[2], mapping[3])
-		end, { desc = "Navigate " .. mapping[3] .. " (Neovim/Herdr)", noremap = true, silent = true })
+		end, { desc = "Navigate " .. mapping[3] .. " (split or pane)", noremap = true, silent = true })
 	end
 end
 
