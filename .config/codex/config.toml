@@ -25,3 +25,19 @@ followUpQueueMode = "queue"
 
 [tui]
 session_picker_view = "comfortable"
+
+[tui.presets.1]
+label = "Astra 6.3 medium"
+input = "/model gpt-6.3-astra --reasoning=medium"
+
+[tui.presets.2]
+label = "Astra 6.3 high"
+input = "/model gpt-6.3-astra --reasoning=high"
+
+[tui.presets.3]
+label = "Sol 6.1 medium"
+input = "/model gpt-6.1-sol --reasoning=medium"
+
+[tui.presets.4]
+label = "Luna 6 medium"
+input = "/model gpt-6-luna --reasoning=medium"
