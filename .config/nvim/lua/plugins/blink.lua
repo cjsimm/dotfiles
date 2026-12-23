@@ -16,6 +16,10 @@ return {
     },
     opts = {
         cmdline = { enabled = false },
+        signature = {
+            enabled = true,
+            window = { border = "rounded", show_documentation = false },
+        },
         snippets = { preset = "luasnip" },
         sources = { providers = { lsp = { fallbacks = {} } } },
         completion = {
