@@ -8,7 +8,13 @@ rex.bind("ctrl+space>shift+\\", "pane.split", { direction = "right" })
 rex.bind("ctrl+space>-", "pane.split", { direction = "down" })
 rex.bind("ctrl+space>shift+-", "pane.split", { direction = "down" })
 
+rex.mode("resize", { exclusive = true })
+rex.bind("ctrl+space>r", "client.mode.enter", { name = "resize" })
+rex.bind("resize/enter", "client.mode.exit")
+
 for key, direction in pairs({ h = "left", j = "down", k = "up", l = "right" }) do
+    rex.bind("resize/" .. key, "pane.resize", { direction = direction })
+    rex.bind("resize/" .. direction, "pane.resize", { direction = direction })
     rex.bind("ctrl+" .. key, function(ctx)
         local process = rex.block.call("com.superlogical.terminal", "process", { block_id = ctx.block_id })
         local name = process and process.foreground and process.foreground.name
