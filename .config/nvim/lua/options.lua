@@ -10,6 +10,7 @@ vim.api.nvim_create_autocmd({ "FocusGained", "BufEnter" }, { -- force refresh if
 -- Line Numbering
 --------------------------------------------------
 vim.opt.number = true
+vim.opt.undofile = true
 vim.opt.relativenumber = true
 --------------------------------------------------
 -- Space/Tab and Indentation.

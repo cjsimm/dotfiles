@@ -59,6 +59,13 @@ return {
                 if vim.bo[bufnr].filetype == "python" then
                     return { timeout_ms = 3000, lsp_format = "never" }
                 end
+
+                local clients = vim.lsp.get_clients({ bufnr = bufnr, method = "textDocument/formatting" })
+                for _, client in ipairs(clients) do
+                    if client.name ~= "eslint" or #clients == 1 then
+                        return { lsp_format = "fallback", id = client.id, timeout_ms = 1000 }
+                    end
+                end
             end,
         })
     end,

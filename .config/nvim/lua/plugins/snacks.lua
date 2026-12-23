@@ -3,9 +3,13 @@ return {
     priority = 1000,
     lazy = false,
     opts = {
-        explorer = { enabled = false },
+        input = {
+            enabled = true,
+            win = { row = function() return math.floor((vim.o.lines - 3) / 2) end, border = "rounded" },
+        },
         picker = {
             enabled = true,
+            layouts = { select = { layout = { min_width = 60, border = "rounded" } } },
             sources = {
                 buffers = {
                     filter = { filter = function(item)
@@ -38,6 +42,8 @@ return {
         vim.keymap.set("n", "<leader>fg", pick.grep, { desc = "Live grep" })
         vim.keymap.set("n", "<leader>fb", pick.buffers, { desc = "Buffers" })
         vim.keymap.set("n", "<leader>fh", pick.help, { desc = "Help tags" })
+        vim.keymap.set("n", "<leader>fk", pick.keymaps, { desc = "Keymaps" })
+        vim.keymap.set("n", "<leader>fD", pick.diagnostics, { desc = "Workspace diagnostics" })
         vim.keymap.set("n", "<leader>fs", pick.lsp_symbols, { desc = "Document symbols" })
         vim.keymap.set("n", "<leader>fu", pick.undo, { desc = "Undo history" })
         vim.keymap.set("n", "<leader>fr", pick.resume, { desc = "Resume picker" })
