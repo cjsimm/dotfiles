@@ -14,15 +14,7 @@ end
 
 local function move_window(wincmd, from_app)
 	local previous = vim.api.nvim_get_current_win()
-	-- Snacks renders the sidebar list in a float over a real split.
-	local floating = vim.api.nvim_win_get_config(previous).relative ~= ""
-	local explorer = floating and Snacks and Snacks.picker.get({ source = "explorer" })[1]
-	if explorer and previous == explorer.list.win.win then
-		if wincmd ~= "l" or explorer.layout.opts.fullscreen then
-			return "edge"
-		end
-		vim.api.nvim_set_current_win(explorer.main)
-	elseif floating and from_app then
+	if from_app and vim.api.nvim_win_get_config(previous).relative ~= "" then
 		return "unsupported"
 	else
 		vim.cmd("wincmd " .. wincmd)

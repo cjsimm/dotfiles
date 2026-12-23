@@ -3,9 +3,8 @@ vim.g.mapleader = " "
 --- Normal Mode
 ------------------------------------------------------
 vim.keymap.set("n", "<leader>pv", function()
-    local dir = vim.fn.expand("%:p:h")
-    Snacks.explorer({ cwd = dir ~= "" and dir or vim.fn.getcwd() })
-end, { desc = "Toggle buffer directory" })
+    require("oil").open()
+end, { desc = "Open buffer directory" })
 -- always center cursor in middle of screen on page jumps
 vim.keymap.set("n", "<C-d>", "<C-d>zz")
 vim.keymap.set("n", "<C-u>", "<C-u>zz")

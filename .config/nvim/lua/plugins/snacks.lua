@@ -3,45 +3,10 @@ return {
     priority = 1000,
     lazy = false,
     opts = {
-        explorer = { enabled = true },
+        explorer = { enabled = false },
         picker = {
             enabled = true,
             sources = {
-                explorer = {
-                    hidden = true,
-                    ignored = true,
-                    win = { list = { keys = {
-                        ["-"] = "explorer_up",
-                        ["<c-j>"] = false,
-                        ["<c-k>"] = false,
-                    } } },
-                    on_show = function(picker)
-                        local main = picker.main
-                        local buf = vim.api.nvim_win_get_buf(main)
-                        local name = vim.api.nvim_buf_get_name(buf)
-                        if #vim.fn.getbufinfo({ buflisted = 1 }) > 1 or vim.bo[buf].modified then
-                            return
-                        end
-                        if name ~= "" and vim.fn.isdirectory(name) == 0 then
-                            return
-                        end
-                        picker.layout:maximize()
-                        picker.opts.jump.close = true
-                        picker.list.win:on({ "BufEnter", "WinEnter" }, function()
-                            vim.schedule(function()
-                                if picker.closed or vim.api.nvim_get_current_win() ~= main then
-                                    return
-                                end
-                                local file = vim.api.nvim_buf_get_name(0)
-                                if vim.bo.buftype == "" and file ~= "" and vim.fn.isdirectory(file) == 0 then
-                                    picker:close()
-                                else
-                                    picker:focus()
-                                end
-                            end)
-                        end)
-                    end,
-                },
                 buffers = {
                     filter = { filter = function(item)
                         local buf = item.buf
