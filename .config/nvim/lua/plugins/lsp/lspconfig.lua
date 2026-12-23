@@ -7,6 +7,26 @@ return {
     config = function()
         local capabilities = require("blink.cmp").get_lsp_capabilities()
 
+        vim.api.nvim_create_autocmd("FileType", {
+            pattern = "markdown",
+            callback = function(event)
+                local win = vim.fn.bufwinid(event.buf)
+                if win == -1 or not vim.w[win].lsp_floating_bufnr then
+                    return
+                end
+                vim.wo[win].concealcursor = "nvic"
+                -- Only conceal Markdown headings, preserving comments in code examples.
+                local parser = vim.treesitter.get_parser(event.buf, "markdown")
+                if not parser then return end
+                local root = parser:parse()[1]:root()
+                local headings = vim.treesitter.query.parse("markdown", "(atx_heading (inline) @title)")
+                for _, title in headings:iter_captures(root, event.buf) do
+                    local row, col = title:start()
+                    vim.fn.matchaddpos("Conceal", { { row + 1, 1, col } }, 10, -1, { window = win })
+                end
+            end,
+        })
+
         local function buf_map(bufnr, mode, lhs, rhs, desc)
             vim.keymap.set(mode, lhs, rhs, {
                 buffer = bufnr,
