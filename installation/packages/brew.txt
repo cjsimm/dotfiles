@@ -16,7 +16,6 @@ hcloud
 htop
 httpie
 just
-lazygit
 mackup
 mise
 ncspot

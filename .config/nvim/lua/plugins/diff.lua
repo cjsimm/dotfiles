@@ -7,7 +7,7 @@ return {
             diff = { compact = true, compact_context_lines = 8, compact_sync_folds = true },
         },
         keys = {
-            { "<leader>gv", "<cmd>CodeDiff<cr>", desc = "Git: Review changes" },
+            { "<leader>gd", "<cmd>CodeDiff<cr>", desc = "Git: Review changes" },
             { "<leader>gl", "<cmd>CodeDiff history %<cr>", desc = "Git: File history" },
             { "<leader>gL", "<cmd>CodeDiff history<cr>", desc = "Git: Repository history" },
         },

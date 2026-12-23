@@ -26,10 +26,17 @@ return {
                             return
                         end
                         picker.layout:maximize()
-                        picker.list.win:on("WinEnter", function()
-                            if vim.api.nvim_get_current_win() == main and picker.layout.opts.fullscreen then
-                                picker.layout:maximize()
-                            end
+                        picker.opts.jump.close = true
+                        picker.list.win:on({ "BufEnter", "WinEnter" }, function()
+                            vim.schedule(function()
+                                if picker.closed or vim.api.nvim_get_current_win() ~= main then
+                                    return
+                                end
+                                local file = vim.api.nvim_buf_get_name(0)
+                                if vim.bo.buftype == "" and file ~= "" and vim.fn.isdirectory(file) == 0 then
+                                    picker:close()
+                                end
+                            end)
                         end)
                     end,
                 },
