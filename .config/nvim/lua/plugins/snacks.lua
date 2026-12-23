@@ -35,10 +35,20 @@ return {
                                 local file = vim.api.nvim_buf_get_name(0)
                                 if vim.bo.buftype == "" and file ~= "" and vim.fn.isdirectory(file) == 0 then
                                     picker:close()
+                                else
+                                    picker:focus()
                                 end
                             end)
                         end)
                     end,
+                },
+                buffers = {
+                    filter = { filter = function(item)
+                        local buf = item.buf
+                        return item.name ~= "" or vim.bo[buf].modified
+                            or vim.api.nvim_buf_line_count(buf) > 1
+                            or vim.api.nvim_buf_get_lines(buf, 0, 1, false)[1] ~= ""
+                    end },
                 },
                 files = { hidden = true, ignored = true, follow = true },
                 grep = { hidden = true, follow = true },
