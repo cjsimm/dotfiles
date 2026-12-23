@@ -2,7 +2,8 @@ return {
     "lewis6991/gitsigns.nvim",
     event = { "BufReadPre", "BufNewFile" },
     opts = {
-        signcolumn = true,
+        signs = { add = { text = "▎" }, change = { text = "▎" } },
+        signs_staged = { add = { text = "▎" }, change = { text = "▎" } },
         numhl = false,
         linehl = false,
         word_diff = false,
@@ -17,23 +18,16 @@ return {
             end
 
             local function choose_comparison_base()
-                local actions = require("telescope.actions")
-                local action_state = require("telescope.actions.state")
-
-                require("telescope.builtin").git_branches({
-                    prompt_title = "Git comparison base",
-                    show_remote_tracking_branches = true,
-                    attach_mappings = function(prompt_bufnr)
-                        actions.select_default:replace(function()
-                            local selection = action_state.get_selected_entry()
-                            actions.close(prompt_bufnr)
-
-                            if selection then
-                                gitsigns.change_base(selection.value, true)
-                                vim.notify("Git comparison base: " .. selection.value)
-                            end
-                        end)
-                        return true
+                Snacks.picker.git_branches({
+                    title = "Git comparison base",
+                    all = true,
+                    win = { input = { keys = { ["<c-a>"] = false, ["<c-x>"] = false } } },
+                    confirm = function(picker, item)
+                        picker:close()
+                        if item and item.branch then
+                            gitsigns.change_base(item.branch, true)
+                            vim.notify("Git comparison base: " .. item.branch)
+                        end
                     end,
                 })
             end
@@ -101,6 +95,9 @@ return {
             map("n", "<leader>gB", function()
                 gitsigns.blame_line({ full = true })
             end, "Git: Full blame line")
+            map("n", "<leader>gi", function()
+                require("mini.diff").toggle_overlay()
+            end, "Git: Inline diff against index")
             map("n", "<leader>gd", toggle_file_diff, "Git: Toggle file diff")
             map("n", "<leader>gc", choose_comparison_base, "Git: Choose comparison base")
             map("n", "<leader>g0", function()

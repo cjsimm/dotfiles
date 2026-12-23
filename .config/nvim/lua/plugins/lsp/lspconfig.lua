@@ -20,10 +20,10 @@ return {
 
         local function on_attach(_, bufnr)
             buf_map(bufnr, "n", "gD", vim.lsp.buf.declaration, "Go to declaration")
-            buf_map(bufnr, "n", "gd", "<cmd>Telescope lsp_definitions<CR>", "Show LSP definitions")
+            buf_map(bufnr, "n", "gd", Snacks.picker.lsp_definitions, "Show LSP definitions")
             buf_map(bufnr, { "n", "v" }, "<leader>ca", vim.lsp.buf.code_action, "Code actions")
             buf_map(bufnr, "n", "<leader>rn", vim.lsp.buf.rename, "Rename symbol")
-            buf_map(bufnr, "n", "<leader>D", "<cmd>Telescope diagnostics bufnr=0<CR>", "Buffer diagnostics")
+            buf_map(bufnr, "n", "<leader>D", Snacks.picker.diagnostics_buffer, "Buffer diagnostics")
             buf_map(bufnr, "n", "<leader>d", vim.diagnostic.open_float, "Line diagnostics")
 
             vim.diagnostic.config({

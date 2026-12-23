@@ -12,6 +12,24 @@ local function ui_pid()
 	return vim.fn.getpid()
 end
 
+local function move_window(wincmd, from_app)
+	local previous = vim.api.nvim_get_current_win()
+	-- Snacks renders the sidebar list in a float over a real split.
+	local floating = vim.api.nvim_win_get_config(previous).relative ~= ""
+	local explorer = floating and Snacks and Snacks.picker.get({ source = "explorer" })[1]
+	if explorer and previous == explorer.list.win.win then
+		if wincmd ~= "l" or explorer.layout.opts.fullscreen then
+			return "edge"
+		end
+		vim.api.nvim_set_current_win(explorer.main)
+	elseif floating and from_app then
+		return "unsupported"
+	else
+		vim.cmd("wincmd " .. wincmd)
+	end
+	return vim.api.nvim_get_current_win() == previous and "edge" or "moved"
+end
+
 -- Called directly over RPC: never recurse through the mapped key or old Herdr callback.
 function M.app_move(direction, pid)
 	if not directions[direction] or pid ~= ui_pid() then
@@ -20,12 +38,7 @@ function M.app_move(direction, pid)
 	if vim.api.nvim_get_mode().mode ~= "n" then
 		return "passthrough"
 	end
-	if vim.api.nvim_win_get_config(0).relative ~= "" then
-		return "unsupported"
-	end
-	local previous = vim.api.nvim_get_current_win()
-	vim.cmd("wincmd " .. directions[direction])
-	return vim.api.nvim_get_current_win() == previous and "edge" or "moved"
+	return move_window(directions[direction], true)
 end
 
 local function listen()
@@ -68,9 +81,7 @@ local function focus_herdr(direction)
 end
 
 local function navigate(wincmd, direction)
-	local previous_window = vim.api.nvim_get_current_win()
-	vim.cmd("wincmd " .. wincmd)
-	if vim.api.nvim_get_current_win() ~= previous_window then
+	if move_window(wincmd) ~= "edge" then
 		return
 	end
 

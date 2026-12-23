@@ -1,5 +1,6 @@
 return {
     'nvim-telescope/telescope.nvim',
+    enabled = false,
     version = '*',
     dependencies = {
         'nvim-lua/plenary.nvim',
