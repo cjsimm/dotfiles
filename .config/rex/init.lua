@@ -30,6 +30,33 @@ rex.bind("ctrl+space>shift+\\", "pane.split", { direction = "right" })
 rex.bind("ctrl+space>-", "pane.split", { direction = "down" })
 rex.bind("ctrl+space>shift+-", "pane.split", { direction = "down" })
 
+rex.action({
+    name = "browse_files",
+    title = "Browse Files",
+    args = { home = "boolean?" },
+    run = function(ctx, args)
+        local directory = "~"
+        if not args.home then
+            local process = assert(rex.block.call("com.superlogical.terminal", "process", { block_id = ctx.block_id }))
+            directory = (process.foreground and process.foreground.cwd) or (process.child and process.child.cwd)
+            assert(directory, "Cannot determine this terminal's working directory")
+        end
+        assert(rex.session.new_split({
+            session_id = ctx.session_id,
+            anchor_id = ctx.block_id,
+            direction = "horizontal",
+            side = "after",
+            layout = rex.layout.block({
+                flavor = "com.superlogical.fs.browser",
+                options = { working_dir = directory },
+            }),
+            focus = true,
+        }))
+    end,
+})
+rex.bind("ctrl+space>e", "browse_files")
+rex.bind("ctrl+space>shift+e", "browse_files", { home = true })
+
 rex.mode("resize", { exclusive = true })
 rex.bind("ctrl+space>r", "client.mode.enter", { name = "resize" })
 rex.bind("resize/enter", "client.mode.exit")
