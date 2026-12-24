@@ -62,6 +62,7 @@ rex.bind("ctrl+space>r", "client.mode.enter", { name = "resize" })
 rex.bind("resize/enter", "client.mode.exit")
 
 for key, direction in pairs({ h = "left", j = "down", k = "up", l = "right" }) do
+    rex.bind("ctrl+space>shift+" .. key, "pane.move", { direction = direction })
     rex.bind("resize/" .. key, "pane.resize", { direction = direction })
     rex.bind("resize/" .. direction, "pane.resize", { direction = direction })
     rex.bind("ctrl+" .. key, function(ctx)
