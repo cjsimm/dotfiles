@@ -13,6 +13,8 @@ vim.opt.number = true
 vim.opt.undofile = true
 vim.opt.winborder = "rounded"
 vim.opt.relativenumber = true
+vim.opt.cursorline = true
+vim.opt.cursorlineopt = "number"
 --------------------------------------------------
 -- Space/Tab and Indentation.
 -- (Overrides for specific filetypes in after/*)
@@ -34,6 +36,8 @@ vim.opt.smartcase = true  -- mixed case will assume case sensitive search
 --------------------------------------------------
 vim.opt.termguicolors = true -- better coloring
 vim.opt.background = "dark"  --choose dark theme over light by default
+vim.opt.showmode = false
+vim.opt.cmdheight = 0
 -- vim.opt.colorcolumn = "80" -- add column to encourage line limits
 vim.opt.scrolloff = 8        -- offset page moving up and down by 8 lines
 vim.opt.updatetime = 50

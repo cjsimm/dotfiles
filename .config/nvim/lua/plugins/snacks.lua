@@ -9,6 +9,10 @@ return {
         },
         picker = {
             enabled = true,
+            -- Lualine ignores picker focus, so populate the float's statusline before its first redraw.
+            on_show = function()
+                require("lualine").refresh({ scope = "window", place = { "statusline" }, force = true })
+            end,
             layouts = { select = { layout = { min_width = 60, border = "rounded" } } },
             sources = {
                 buffers = {

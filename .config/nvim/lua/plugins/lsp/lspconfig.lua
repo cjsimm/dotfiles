@@ -53,7 +53,7 @@ return {
                 end,
                 prefix = function(diagnostic)
                     local severity = vim.diagnostic.severity[diagnostic.severity]
-                    return " " .. severity .. "  "
+                    return (" %-5s  "):format(severity), "DiagnosticLabel" .. severity
                 end,
             },
             jump = {
