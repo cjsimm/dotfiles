@@ -6,29 +6,47 @@ return {
         require("solarized-osaka").setup({
             transparent = true,
             on_highlights = function(hl)
-                local cyan, amber, coral = "#68d4f1", "#f6c177", "#ed927f"
-                local muted, panel = "#87acb4", "#132630"
-                local text, border, selected = "#b8c9cd", "#42616f", "#244b5c"
+                local c = require("config.seashells")
 
-                hl.LineNr = { fg = "#628d98" }
-                hl.CursorLineNr = { fg = amber, bold = true }
-                hl.SnacksIndent = { fg = "#1a3442", nocombine = true }
-                hl.SnacksIndentScope = { fg = "#50a3b5", nocombine = true }
-                hl.WinSeparator = { fg = "#304754" }
-                hl.Visual = { bg = selected }
+                hl.LineNr = { fg = c.line_number }
+                hl.CursorLineNr = { fg = c.amber, bold = true }
+                hl.EndOfBuffer = { fg = c.raised }
+                hl.Comment = { fg = c.comment, italic = true }
+                hl.SnacksIndent = { fg = c.raised, nocombine = true }
+                hl.SnacksIndentScope = { fg = c.scope, nocombine = true }
+                hl.WinSeparator = { fg = c.divider }
+                hl.Visual = { bg = c.selected }
+                hl.MatchParen = { fg = c.cyan, bg = c.selected, bold = true }
+                hl.Search = { fg = c.bright, bg = c.selected }
+                hl.IncSearch = { fg = c.canvas, bg = c.amber }
+                hl.LspReferenceText = { bg = c.raised }
+                hl.LspReferenceRead = "LspReferenceText"
+                hl.LspReferenceWrite = { bg = c.selected }
+                hl.Directory = { fg = c.cyan }
+                hl.OilDir = "Directory"
+                hl.OilDirIcon = "Directory"
 
-                hl.NormalFloat = { fg = text, bg = panel }
-                hl.FloatBorder = { fg = border, bg = panel }
-                hl.FloatTitle = { fg = cyan, bg = panel, bold = true }
+                hl.NormalFloat = { fg = c.text, bg = c.panel }
+                hl.FloatBorder = { fg = c.border, bg = c.panel }
+                hl.FloatTitle = { fg = c.cyan, bg = c.panel, bold = true }
                 hl.Pmenu = "NormalFloat"
-                hl.PmenuSel = { fg = "#bbe3ee", bg = selected }
-                hl.PmenuMatch = { fg = amber, bold = true }
-                hl.PmenuSbar = { bg = panel }
-                hl.PmenuThumb = { bg = border }
+                hl.PmenuSel = { fg = c.bright, bg = c.selected }
+                hl.PmenuMatch = { fg = c.amber, bold = true }
+                hl.PmenuSbar = { bg = c.panel }
+                hl.PmenuThumb = { bg = c.border }
+
+                hl.WhichKey = { fg = c.cyan, bold = true }
+                hl.WhichKeyGroup = { fg = c.amber }
+                hl.WhichKeyDesc = { fg = c.text }
+                hl.WhichKeySeparator = { fg = c.muted }
+                hl.WhichKeyBorder = "FloatBorder"
+                hl.WhichKeyValue = { fg = c.sand }
+                hl.TreesitterContext = { bg = c.chrome }
+                hl.TreesitterContextLineNumber = { fg = c.muted, bg = c.chrome }
 
                 hl.BlinkCmpMenu = "Pmenu"
                 hl.BlinkCmpMenuBorder = "FloatBorder"
-                hl.BlinkCmpLabel = { fg = text }
+                hl.BlinkCmpLabel = { fg = c.text }
                 hl.BlinkCmpLabelMatch = "PmenuMatch"
                 hl.BlinkCmpDoc = "NormalFloat"
                 hl.BlinkCmpDocBorder = "FloatBorder"
@@ -40,23 +58,26 @@ return {
                 hl.SnacksPickerBorder = "FloatBorder"
                 hl.SnacksPickerTitle = "FloatTitle"
                 hl.SnacksPickerPreviewTitle = "FloatTitle"
-                hl.SnacksPickerPrompt = { fg = cyan, bold = true }
-                hl.SnacksPickerToggle = { fg = muted, bg = panel }
+                hl.SnacksPickerPrompt = { fg = c.cyan, bold = true }
+                hl.SnacksPickerToggle = { fg = c.muted, bg = c.panel }
                 hl.SnacksPickerMatch = "PmenuMatch"
-                hl.SnacksPickerDir = { fg = muted }
+                hl.SnacksPickerDir = { fg = c.muted }
                 hl.SnacksPickerTotals = "SnacksPickerDir"
-                hl.SnacksPickerFile = { fg = "#deb88d" }
+                hl.SnacksPickerFile = { fg = c.sand }
                 hl.SnacksInputNormal = "NormalFloat"
                 hl.SnacksInputBorder = "FloatBorder"
 
-                hl.NoiceCmdlineIcon = { fg = cyan }
+                hl.NoiceCmdlineIcon = { fg = c.cyan }
                 hl.NoiceCmdlinePopup = "NormalFloat"
                 hl.NoiceCmdlinePopupBorder = "FloatBorder"
                 hl.NoiceCmdlinePopupTitleCmdline = "FloatTitle"
                 hl.NoicePopupmenuMatch = "PmenuMatch"
 
-                local severity = { Error = coral, Warn = amber, Info = cyan, Hint = muted }
+                local severity = { Error = c.coral, Warn = c.amber, Info = c.cyan, Hint = c.muted }
                 for level, color in pairs(severity) do
+                    hl["Diagnostic" .. level] = { fg = color }
+                    hl["DiagnosticVirtualText" .. level] = { fg = color, bg = c.panel }
+                    hl["DiagnosticUnderline" .. level] = { undercurl = true, sp = color }
                     hl["DiagnosticLabel" .. level:upper()] = { fg = color, bold = true }
                     hl["DiagnosticFloating" .. level] = "NormalFloat"
                     hl["SnacksNotifier" .. level] = "NormalFloat"
@@ -65,23 +86,31 @@ return {
                     hl["SnacksNotifierTitle" .. level] = "DiagnosticLabel" .. level:upper()
                 end
 
-                hl["@keyword"] = { fg = coral, italic = true }
-                hl["@keyword.function"] = { fg = coral, bold = true }
-                hl["@keyword.conditional"] = { fg = coral, bold = true }
-                hl["@function"] = { fg = cyan }
+                hl["@keyword"] = { fg = c.coral, italic = true }
+                hl["@keyword.function"] = { fg = c.coral, bold = true }
+                hl["@keyword.conditional"] = { fg = c.coral, bold = true }
+                hl["@keyword.import"] = "@keyword"
+                hl["@keyword.repeat"] = "@keyword"
+                hl["@keyword.javascript"] = "@keyword"
+                hl["@keyword.return.javascript"] = "@keyword.return"
+                hl["@keyword.tsx"] = "@keyword"
+                hl["@keyword.return.tsx"] = "@keyword.return"
+                hl["@function"] = { fg = c.cyan }
                 hl["@function.method"] = "@function"
                 hl["@function.builtin"] = "@function"
-                hl["@variable"] = { fg = text }
+                hl["@variable"] = { fg = c.text }
                 hl["@module"] = "@variable"
-                hl["@variable.parameter"] = { fg = "#fdd39f" }
-                hl["@variable.member"] = { fg = muted }
-                hl["@property"] = { fg = "#bbe3ee" }
-                hl["@boolean"] = { fg = "#bbe3ee", bold = true }
-                hl["@string"] = { fg = amber }
-                hl["@constructor"] = { fg = muted }
-                hl["@operator"] = { fg = muted }
-                hl["@punctuation.bracket"] = { fg = muted }
-                hl["@punctuation.delimiter"] = { fg = muted }
+                hl["@variable.javascript"] = "@variable"
+                hl["@variable.typescript"] = "@variable"
+                hl["@variable.parameter"] = { fg = c.peach }
+                hl["@variable.member"] = { fg = c.muted }
+                hl["@property"] = { fg = c.bright }
+                hl["@boolean"] = { fg = c.bright, bold = true }
+                hl["@string"] = { fg = c.amber }
+                hl["@constructor"] = { fg = c.muted }
+                hl["@operator"] = { fg = c.muted }
+                hl["@punctuation.bracket"] = { fg = c.muted }
+                hl["@punctuation.delimiter"] = { fg = c.muted }
             end,
         })
         vim.cmd.colorscheme("solarized-osaka")
