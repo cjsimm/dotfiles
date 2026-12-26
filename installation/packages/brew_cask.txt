@@ -14,6 +14,7 @@ herdr-app
 obsidian
 pgadmin4
 protonvpn
+rex-app@snapshot
 screen-studio
 spotify
 stremio@beta
