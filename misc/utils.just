@@ -4,7 +4,18 @@ DOTFILES_CONFIG_DIR := justfile_directory() + "/.config"
 [no-cd]
 [positional-arguments]
 bpd *args:
-    @bash {{quote(justfile_directory() / "scripts/bpd.sh")}} "$@"
+    #!/usr/bin/env bash
+    set -eu
+    script="$HOME/private-docs-backup/bpd.py"
+    if [[ ! -f "$script" || ! -r "$script" ]]; then
+        printf 'bpd: cannot read script: %s\n' "$script" >&2
+        exit 1
+    fi
+    if ! command -v python3 >/dev/null 2>&1 || ! python3 --version >/dev/null 2>&1; then
+        printf 'bpd: cannot run python3; ensure it is installed and on PATH.\n' >&2
+        exit 1
+    fi
+    exec python3 "$script" "$@"
 
 # Symlink the repository .config directory to the appropriate system location. Takes -f as an argument to force.
 symlink-config override_flag="":
