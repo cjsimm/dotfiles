@@ -74,8 +74,12 @@ _zsh-eval:
 # Enables tab complete and directory cycling in zsh shell
 _zsh-tab-complete:
 	#!/usr/bin/env zsh
+	set -e
 	echo "Enabling tab-complete..."
+	mkdir -p ~/.zsh/completions
+	just --completions zsh > ~/.zsh/completions/_just
 	lines=(
+		'fpath=(~/.zsh/completions $fpath)'
 		"autoload -Uz compinit"
 		"compinit"
 	)
