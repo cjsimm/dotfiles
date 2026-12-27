@@ -191,6 +191,7 @@ Parity is currently partial. Linux has a working Debian-oriented path, but it do
 - Replace discontinued neofetch or document an alternative.
 - Document ncspot keybindings and investigate audio-device switching.
 - Add tests or dry-run validation for the `just` recipes.
+- [ ] Trial [Neotest](https://github.com/nvim-neotest/neotest) with the project's Python environment for running the nearest test and inspecting failures. See the [Neovim notes](.config/nvim/README.md) for deferred shortcuts.
 - Expand Neovim documentation, including CodeCompanion history, LLM defaults, merge-conflict navigation, and Telescope filtering.
 
 ## Skills
