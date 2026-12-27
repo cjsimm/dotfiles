@@ -63,9 +63,10 @@ rex.bind("resize/enter", "client.mode.exit")
 
 for key, direction in pairs({ h = "left", j = "down", k = "up", l = "right" }) do
     rex.bind("ctrl+space>shift+" .. key, "pane.move", { direction = direction })
+    rex.bind("ctrl+space>shift+" .. direction, "pane.move", { direction = direction })
     rex.bind("resize/" .. key, "pane.resize", { direction = direction })
     rex.bind("resize/" .. direction, "pane.resize", { direction = direction })
-    rex.bind("ctrl+" .. key, function(ctx)
+    local function focus(ctx)
         local process = rex.block.call("com.superlogical.terminal", "process", { block_id = ctx.block_id })
         local name = process and process.foreground and process.foreground.name
         if name == "nvim" or name == "nvimdiff" then
@@ -73,5 +74,7 @@ for key, direction in pairs({ h = "left", j = "down", k = "up", l = "right" }) d
         end
         assert(rex.session.focus_direction({ direction = direction, wrap = true }))
         return true
-    end)
+    end
+    rex.bind("ctrl+" .. key, focus)
+    rex.bind("ctrl+" .. direction, focus)
 end
