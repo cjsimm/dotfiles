@@ -1,6 +1,8 @@
 rex.bind("ctrl+space>ctrl+space", "pane.send_key", { key = "ctrl+space" })
-rex.bind("alt+shift+h", "client.tab.previous")
-rex.bind("alt+shift+l", "client.tab.next")
+rex.bind("alt+k", "client.tab.previous")
+rex.bind("alt+up", "client.tab.previous")
+rex.bind("alt+j", "client.tab.next")
+rex.bind("alt+down", "client.tab.next")
 rex.bind("ctrl+space>,", "client.tab.rename")
 rex.action({
     name = "close_pane_or_tab",
