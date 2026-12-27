@@ -1,5 +1,11 @@
 DOTFILES_CONFIG_DIR := justfile_directory() + "/.config"
 
+# Back up selected private docs; pass --help for usage.
+[no-cd]
+[positional-arguments]
+bpd *args:
+    @bash {{quote(justfile_directory() / "scripts/bpd.sh")}} "$@"
+
 # Symlink the repository .config directory to the appropriate system location. Takes -f as an argument to force.
 symlink-config override_flag="":
     #!/usr/bin/env sh
