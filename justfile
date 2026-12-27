@@ -9,7 +9,11 @@ import 'installation/agents.just'
 import 'misc/utils.just'
 import 'misc/formatting.just'
 
-# Future default task. Does nothing for now
+[default]
+_default:
+    @just --list
+
+# Placeholder backup task
 backup:
     @echo 'Backup the installation'
 
