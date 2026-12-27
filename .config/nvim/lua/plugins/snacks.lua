@@ -13,7 +13,11 @@ return {
             on_show = function()
                 require("lualine").refresh({ scope = "window", place = { "statusline" }, force = true })
             end,
-            layouts = { select = { layout = { min_width = 60, border = "rounded" } } },
+            layouts = {
+                default = { config = function(layout) layout.layout[2].width = 0.7 end },
+                vertical = { config = function(layout) layout.layout[3].height = 0.7 end },
+                select = { layout = { min_width = 60, border = "rounded" } },
+            },
             sources = {
                 buffers = {
                     filter = { filter = function(item)
